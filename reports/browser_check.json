@@ -1,0 +1,11 @@
+{
+  "time_filter": "127 fit, 1168 too long, 2 unknown at all genres/minimum 20/90 minutes",
+  "desktop_horizontal_overflow": false,
+  "csv_export": "five known-runtime results satisfy the active constraints",
+  "empty_time_filter": "helpful empty state; no exception",
+  "search_details": "Toy Story details rendered",
+  "unmatched_search": "helpful empty search state",
+  "comparison": "table and chart render without exception",
+  "mobile_horizontal_overflow": false,
+  "browser_version": "158.0.8127.88"
+}
