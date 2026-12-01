@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+.hypothesis/
+.venv/
+*.pyc
+.DS_Store
+private_data/
