@@ -1,0 +1,480 @@
+{
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "seed": 507,
+  "repeats": 7,
+  "ingestion_runs_ms": [
+    1423.5314879999805,
+    1223.4697090000282,
+    1105.9839479999027
+  ],
+  "median_ingestion_ms": 1223.4697090000282,
+  "load_report": {
+    "movie_rows": 9742,
+    "movies_loaded": 9742,
+    "rating_rows": 100836,
+    "ratings_loaded": 100836,
+    "rejected": {}
+  },
+  "batches": {
+    "heap": {
+      "queries": 20,
+      "median_batch_ms": 47.9565,
+      "load_plus_batch_ms": 1271.4262
+    },
+    "sort": {
+      "queries": 20,
+      "median_batch_ms": 139.8399,
+      "load_plus_batch_ms": 1363.3096
+    }
+  },
+  "rows": [
+    {
+      "movies": 100,
+      "eligible": 100,
+      "k": 5,
+      "method": "heap",
+      "median_ms": 0.2093,
+      "min_ms": 0.1964,
+      "max_ms": 0.3268,
+      "peak_query_kib": 1.64
+    },
+    {
+      "movies": 100,
+      "eligible": 100,
+      "k": 5,
+      "method": "sort",
+      "median_ms": 0.5594,
+      "min_ms": 0.3778,
+      "max_ms": 1.6842,
+      "peak_query_kib": 9.75
+    },
+    {
+      "movies": 100,
+      "eligible": 100,
+      "k": 50,
+      "method": "heap",
+      "median_ms": 0.5078,
+      "min_ms": 0.3945,
+      "max_ms": 0.6712,
+      "peak_query_kib": 5.73
+    },
+    {
+      "movies": 100,
+      "eligible": 100,
+      "k": 50,
+      "method": "sort",
+      "median_ms": 0.3795,
+      "min_ms": 0.3424,
+      "max_ms": 1.5498,
+      "peak_query_kib": 9.75
+    },
+    {
+      "movies": 100,
+      "eligible": 100,
+      "k": 500,
+      "method": "heap",
+      "median_ms": 0.4913,
+      "min_ms": 0.4721,
+      "max_ms": 0.7516,
+      "peak_query_kib": 10.86
+    },
+    {
+      "movies": 100,
+      "eligible": 100,
+      "k": 500,
+      "method": "sort",
+      "median_ms": 0.3637,
+      "min_ms": 0.3532,
+      "max_ms": 2.566,
+      "peak_query_kib": 10.02
+    },
+    {
+      "movies": 1000,
+      "eligible": 999,
+      "k": 5,
+      "method": "heap",
+      "median_ms": 2.5178,
+      "min_ms": 2.0507,
+      "max_ms": 5.013,
+      "peak_query_kib": 1.67
+    },
+    {
+      "movies": 1000,
+      "eligible": 999,
+      "k": 5,
+      "method": "sort",
+      "median_ms": 7.2087,
+      "min_ms": 5.812,
+      "max_ms": 10.7288,
+      "peak_query_kib": 92.46
+    },
+    {
+      "movies": 1000,
+      "eligible": 999,
+      "k": 50,
+      "method": "heap",
+      "median_ms": 3.2956,
+      "min_ms": 2.7511,
+      "max_ms": 6.1295,
+      "peak_query_kib": 5.67
+    },
+    {
+      "movies": 1000,
+      "eligible": 999,
+      "k": 50,
+      "method": "sort",
+      "median_ms": 8.5408,
+      "min_ms": 5.2524,
+      "max_ms": 11.2257,
+      "peak_query_kib": 92.46
+    },
+    {
+      "movies": 1000,
+      "eligible": 999,
+      "k": 500,
+      "method": "heap",
+      "median_ms": 9.5146,
+      "min_ms": 7.0927,
+      "max_ms": 10.9668,
+      "peak_query_kib": 52.73
+    },
+    {
+      "movies": 1000,
+      "eligible": 999,
+      "k": 500,
+      "method": "sort",
+      "median_ms": 6.8131,
+      "min_ms": 5.8379,
+      "max_ms": 10.6353,
+      "peak_query_kib": 92.46
+    },
+    {
+      "movies": 5000,
+      "eligible": 4990,
+      "k": 5,
+      "method": "heap",
+      "median_ms": 14.855,
+      "min_ms": 11.7551,
+      "max_ms": 19.537,
+      "peak_query_kib": 1.67
+    },
+    {
+      "movies": 5000,
+      "eligible": 4990,
+      "k": 5,
+      "method": "sort",
+      "median_ms": 50.0062,
+      "min_ms": 41.9909,
+      "max_ms": 64.0603,
+      "peak_query_kib": 644.48
+    },
+    {
+      "movies": 5000,
+      "eligible": 4990,
+      "k": 50,
+      "method": "heap",
+      "median_ms": 18.0318,
+      "min_ms": 11.6653,
+      "max_ms": 22.4877,
+      "peak_query_kib": 5.67
+    },
+    {
+      "movies": 5000,
+      "eligible": 4990,
+      "k": 50,
+      "method": "sort",
+      "median_ms": 38.8132,
+      "min_ms": 30.7211,
+      "max_ms": 50.5784,
+      "peak_query_kib": 644.43
+    },
+    {
+      "movies": 5000,
+      "eligible": 4990,
+      "k": 500,
+      "method": "heap",
+      "median_ms": 23.1848,
+      "min_ms": 19.5737,
+      "max_ms": 27.3401,
+      "peak_query_kib": 52.16
+    },
+    {
+      "movies": 5000,
+      "eligible": 4990,
+      "k": 500,
+      "method": "sort",
+      "median_ms": 38.9497,
+      "min_ms": 35.6552,
+      "max_ms": 48.7433,
+      "peak_query_kib": 644.43
+    },
+    {
+      "movies": 9742,
+      "eligible": 9724,
+      "k": 5,
+      "method": "heap",
+      "median_ms": 21.5776,
+      "min_ms": 19.4338,
+      "max_ms": 23.1962,
+      "peak_query_kib": 1.67
+    },
+    {
+      "movies": 9742,
+      "eligible": 9724,
+      "k": 5,
+      "method": "sort",
+      "median_ms": 80.5907,
+      "min_ms": 74.8654,
+      "max_ms": 92.3947,
+      "peak_query_kib": 1376.98
+    },
+    {
+      "movies": 9742,
+      "eligible": 9724,
+      "k": 50,
+      "method": "heap",
+      "median_ms": 30.892,
+      "min_ms": 22.5665,
+      "max_ms": 52.7155,
+      "peak_query_kib": 5.67
+    },
+    {
+      "movies": 9742,
+      "eligible": 9724,
+      "k": 50,
+      "method": "sort",
+      "median_ms": 79.9343,
+      "min_ms": 73.7324,
+      "max_ms": 261.6659,
+      "peak_query_kib": 1376.93
+    },
+    {
+      "movies": 9742,
+      "eligible": 9724,
+      "k": 500,
+      "method": "heap",
+      "median_ms": 79.962,
+      "min_ms": 35.4714,
+      "max_ms": 188.2675,
+      "peak_query_kib": 51.66
+    },
+    {
+      "movies": 9742,
+      "eligible": 9724,
+      "k": 500,
+      "method": "sort",
+      "median_ms": 169.5624,
+      "min_ms": 96.0988,
+      "max_ms": 193.9576,
+      "peak_query_kib": 1376.93
+    }
+  ],
+  "threshold_insights": [
+    {
+      "min_ratings": 1,
+      "eligible": 9724,
+      "top5": [
+        {
+          "movie_id": 53,
+          "title": "Lamerica (1994)",
+          "genres": "Adventure | Drama",
+          "average_rating": 5.0,
+          "rating_count": 2
+        },
+        {
+          "movie_id": 99,
+          "title": "Heidi Fleiss: Hollywood Madam (1995)",
+          "genres": "Documentary",
+          "average_rating": 5.0,
+          "rating_count": 2
+        },
+        {
+          "movie_id": 148,
+          "title": "Awfully Big Adventure, An (1995)",
+          "genres": "Drama",
+          "average_rating": 5.0,
+          "rating_count": 1
+        },
+        {
+          "movie_id": 467,
+          "title": "Live Nude Girls (1995)",
+          "genres": "Comedy",
+          "average_rating": 5.0,
+          "rating_count": 1
+        },
+        {
+          "movie_id": 495,
+          "title": "In the Realm of the Senses (Ai no corrida) (1976)",
+          "genres": "Drama",
+          "average_rating": 5.0,
+          "rating_count": 1
+        }
+      ]
+    },
+    {
+      "min_ratings": 5,
+      "eligible": 3650,
+      "top5": [
+        {
+          "movie_id": 6460,
+          "title": "Trial, The (Proc\u00e8s, Le) (1962)",
+          "genres": "Drama",
+          "average_rating": 4.9,
+          "rating_count": 5
+        },
+        {
+          "movie_id": 177593,
+          "title": "Three Billboards Outside Ebbing, Missouri (2017)",
+          "genres": "Crime | Drama",
+          "average_rating": 4.75,
+          "rating_count": 8
+        },
+        {
+          "movie_id": 31364,
+          "title": "Memories of Murder (Salinui chueok) (2003)",
+          "genres": "Crime | Drama | Mystery | Thriller",
+          "average_rating": 4.7,
+          "rating_count": 5
+        },
+        {
+          "movie_id": 2239,
+          "title": "Swept Away (Travolti da un insolito destino nell'azzurro mare d'Agosto) (1975)",
+          "genres": "Comedy | Drama",
+          "average_rating": 4.666666666666667,
+          "rating_count": 6
+        },
+        {
+          "movie_id": 4334,
+          "title": "Yi Yi (2000)",
+          "genres": "Drama",
+          "average_rating": 4.6,
+          "rating_count": 5
+        }
+      ]
+    },
+    {
+      "min_ratings": 20,
+      "eligible": 1297,
+      "top5": [
+        {
+          "movie_id": 1104,
+          "title": "Streetcar Named Desire, A (1951)",
+          "genres": "Drama",
+          "average_rating": 4.475,
+          "rating_count": 20
+        },
+        {
+          "movie_id": 318,
+          "title": "Shawshank Redemption, The (1994)",
+          "genres": "Crime | Drama",
+          "average_rating": 4.429022082018927,
+          "rating_count": 317
+        },
+        {
+          "movie_id": 922,
+          "title": "Sunset Blvd. (a.k.a. Sunset Boulevard) (1950)",
+          "genres": "Drama | Film-Noir | Romance",
+          "average_rating": 4.333333333333333,
+          "rating_count": 27
+        },
+        {
+          "movie_id": 898,
+          "title": "Philadelphia Story, The (1940)",
+          "genres": "Comedy | Drama | Romance",
+          "average_rating": 4.310344827586207,
+          "rating_count": 29
+        },
+        {
+          "movie_id": 475,
+          "title": "In the Name of the Father (1993)",
+          "genres": "Drama",
+          "average_rating": 4.3,
+          "rating_count": 25
+        }
+      ]
+    },
+    {
+      "min_ratings": 50,
+      "eligible": 450,
+      "top5": [
+        {
+          "movie_id": 318,
+          "title": "Shawshank Redemption, The (1994)",
+          "genres": "Crime | Drama",
+          "average_rating": 4.429022082018927,
+          "rating_count": 317
+        },
+        {
+          "movie_id": 858,
+          "title": "Godfather, The (1972)",
+          "genres": "Crime | Drama",
+          "average_rating": 4.2890625,
+          "rating_count": 192
+        },
+        {
+          "movie_id": 2959,
+          "title": "Fight Club (1999)",
+          "genres": "Action | Crime | Drama | Thriller",
+          "average_rating": 4.272935779816514,
+          "rating_count": 218
+        },
+        {
+          "movie_id": 1276,
+          "title": "Cool Hand Luke (1967)",
+          "genres": "Drama",
+          "average_rating": 4.271929824561403,
+          "rating_count": 57
+        },
+        {
+          "movie_id": 750,
+          "title": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)",
+          "genres": "Comedy | War",
+          "average_rating": 4.268041237113402,
+          "rating_count": 97
+        }
+      ]
+    },
+    {
+      "min_ratings": 100,
+      "eligible": 138,
+      "top5": [
+        {
+          "movie_id": 318,
+          "title": "Shawshank Redemption, The (1994)",
+          "genres": "Crime | Drama",
+          "average_rating": 4.429022082018927,
+          "rating_count": 317
+        },
+        {
+          "movie_id": 858,
+          "title": "Godfather, The (1972)",
+          "genres": "Crime | Drama",
+          "average_rating": 4.2890625,
+          "rating_count": 192
+        },
+        {
+          "movie_id": 2959,
+          "title": "Fight Club (1999)",
+          "genres": "Action | Crime | Drama | Thriller",
+          "average_rating": 4.272935779816514,
+          "rating_count": 218
+        },
+        {
+          "movie_id": 1221,
+          "title": "Godfather: Part II, The (1974)",
+          "genres": "Crime | Drama",
+          "average_rating": 4.25968992248062,
+          "rating_count": 129
+        },
+        {
+          "movie_id": 48516,
+          "title": "Departed, The (2006)",
+          "genres": "Crime | Drama | Thriller",
+          "average_rating": 4.252336448598131,
+          "rating_count": 107
+        }
+      ]
+    }
+  ]
+}
