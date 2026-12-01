@@ -75,6 +75,16 @@ The UI offers top 5/10/20/50 and minimum counts 1–1000. It exports exactly the
 
 The time-budget toggle offers 1–600 minutes; the CLI adds `--max-minutes`. No time constraint is applied by default. The exported shortlist includes the same displayed duration column. Runtime support does not alter the mean/ID ranking key or mix ratings from different sources.
 
+### Filter explanations and threshold insight
+
+`filter_summary(genre, min_ratings, max_minutes)` uses the same input validation and eligibility policies as ranking. It reports the candidate count after genre/count qualification but before duration filtering, then partitions it into eligible, excluded for unknown duration, and excluded for the longest variant exceeding the budget. These three outcomes sum exactly to the before-time-filter count. With no duration constraint both exclusion counts are zero and unknown durations remain eligible.
+
+`threshold_comparison(genre, max_minutes)` reports the inclusive count thresholds 1, 20, and 100. For each, it returns eligible count and the leading movie's ID/title/exact-mean-as-float/count. Genre and duration constraint remain fixed across all rows and match the primary shortlist. Empty pools return None for leader fields; the UI labels them as no eligible movies. The comparison changes count eligibility only; it does not estimate statistical confidence or identify causal popularity effects.
+
+This fixes the earlier explanation-panel inconsistency, where the shortlist applied a time budget but its example leaders did not. The updated UI makes coverage loss visible: with default minimum 20, all genres, and 90 minutes, 1,297 candidates partition into 127 eligible, 1,168 too long, and 2 unknown. At minimum 1 and the same time budget the eligible count still equals 127, reflecting the deliberately limited runtime snapshot, not a finding that low-support films never fit.
+
+Computing the filter partition uses O(G+p) time and O(1) additional counting state. The three-row comparison uses three bounded ranking queries plus three eligibility scans, so its comparison complexity is O(3*(G+p+m*log(2))) for the fixed top-1 leaders and O(1) output size; it does not build a full ranking. This is extra explanatory UI work, separate from the single-query benchmark.
+
 ### Comparison
 
 `compare(movie_ids)` accepts a list/tuple of 2–5 distinct known positive integer IDs and returns records in selection order. Invalid length or duplicates raises `ValueError`; wrong container type raises `TypeError`; unknown IDs raise `KeyError`. Unrated movies can be compared; a missing mean remains absent. The app shows a table plus a mean-only bar chart; counts remain separately visible.
@@ -134,6 +144,8 @@ Examples: excluding a movie exactly at the threshold, promoting a lower mean bec
 `tests/test_cli.py` checks all CLI interactions and invalid-ID errors. `tests/test_app.py` uses Streamlit AppTest to enter a title, enable a time budget, filter a genre, produce an empty ranking, and handle a comparison with too few selections. `tests/test_runtimes.py` checks exact joins, seconds/hours/minutes conversion, multiple editions, missing/ambiguous/invalid data, provenance, and an independent time-filter property. `tests/test_ranking.py` checks a one-pass input stream and zero-k non-consumption.
 
 `scripts/check_mutations.py` verifies assertion failures under five plausible mistakes: reversed ID tie-break, exclusive rating threshold, backwards heap replacement, using the shortest edition, and excluding a runtime exactly at the time budget. The shipped source remains correct; mutations run in isolated copies.
+
+`tests/test_insights.py` independently checks filter partitions, unknown-vs-too-long outcomes, winner changes, shared time budgets, empty leader fields, and query validation. The Streamlit test also verifies that the displayed threshold explanation matches a 90-minute shortlist's constraints. The current suite contains 75 passing cases.
 
 No timing thresholds are enforced in pytest because shared-host noise would make them fragile. Timings are evidence in a separate reproducible experiment.
 
