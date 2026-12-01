@@ -5,3 +5,8 @@ __pycache__/
 *.pyc
 .DS_Store
 private_data/
+data/movies.csv
+data/ratings.csv
+data/links.csv
+data/README.txt
+data/wikidata_runtime.json
