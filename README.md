@@ -26,6 +26,8 @@ The three tabs support:
 
 Turn on **Fit my available time** and enter, for example, 90 minutes. Unknown running times are excluded while the filter is active. If Wikidata lists multiple durations, every retained variant must fit; the longest is used. The snapshot covers movies with at least 20 MovieLens ratings, not every title in the catalog.
 
+The ranking page now explains the same query it displays. When a time limit is active, three counts separate movies that fit, movies whose longest listed edition is too long, and movies whose running time is unknown. A threshold comparison holds genre/time fixed and shows how minimum rating counts of 1, 20, and 100 change the eligible pool and its first-ranked movie. Empty pools have no winner, rather than a made-up zero-star result.
+
 ## Command-line alternative
 
 The CLI uses only Python's standard library:
@@ -80,6 +82,7 @@ Neither approach improves recommendation accuracy. The heap improves the space b
 | `movie_finder/data.py` | CSV validation, join, rating aggregation, rejection report |
 | `movie_finder/__main__.py` | JSON command-line interface |
 | `tests/` | Contract, property, ingestion, CLI, and interface tests |
+| `DEMO_GUIDE.md` | Suggested four-minute video outline and concrete demo inputs |
 | `scripts/` | Benchmark, mutation checks, snapshot restoration |
 | `SPEC.md` | System contract and falsification condition |
 | `AI_LOG.md` | Actual assistance and verification record |
@@ -103,3 +106,13 @@ Wikidata source: https://www.wikidata.org/wiki/Property:P2047 (duration), linked
 The original terms are retained in `data/README.txt`; they allow research use and redistribution under the same conditions and require permission for commercial or revenue-bearing use. No endorsement is implied.
 
 Citation: F. Maxwell Harper and Joseph A. Konstan. 2015. The MovieLens Datasets: History and Context. *ACM Transactions on Interactive Intelligent Systems* 5(4), Article 19. https://doi.org/10.1145/2827872
+
+## Optional real-browser smoke check
+
+Ordinary tests do not require Playwright. To repeat the additional UI check, install Playwright separately and install a compatible Chromium browser (for example, `pip install playwright` followed by `python -m playwright install chromium`). Then run:
+
+```bash
+python scripts/browser_check.py
+```
+
+Use `--browser-path /absolute/path/to/chromium` for an existing executable and `--screenshots /path/to/output` to retain screenshots. The check starts and stops its own local Streamlit server, exercises time filtering/search/comparison/CSV export, and writes `reports/browser_check.json`. The recorded run used Chrome headless shell; this optional tooling is separate from the application's runtime requirements.
