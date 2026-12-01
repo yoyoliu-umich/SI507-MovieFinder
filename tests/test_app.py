@@ -12,6 +12,13 @@ def test_streamlit_interactions():
     assert not ranked.empty
     assert ranked["Max runtime (min)"].notna().all()
     assert (ranked["Max runtime (min)"] <= 90).all()
+    impact = next(frame.value for frame in app.dataframe
+                  if "Minimum ratings" in frame.value.columns)
+    from movie_finder import load_catalog
+    catalog, _ = load_catalog(Path(__file__).resolve().parents[1] / "data")
+    expected = catalog.threshold_comparison(max_minutes=90)
+    assert impact["First-ranked movie"].tolist() == [row["leader_title"] for row in expected]
+    assert impact["Eligible movies"].tolist() == [row["eligible_movies"] for row in expected]
     app.toggle[0].set_value(False).run()
     assert len(app.tabs) == 3
     assert app.metric[0].value == "9,742"
