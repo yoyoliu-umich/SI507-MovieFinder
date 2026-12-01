@@ -34,6 +34,14 @@
 
 The user supplied the newer combined proposal/check-in notice, asked for a PDF, and explicitly authorized a public GitHub repository. The assistant created yoyoliu-umich/SI507-MovieFinder and prepared publication of the existing project. GitHub file uploads failed even after the user enabled the browser's file-URL permission, so the assistant used the standard web file editor instead. The GitHub setup uses a checksum-verified MovieLens download plus an encoded, compressed copy of the exact Wikidata response; it does not depend on a fresh Wikidata query or include the private IMDb benchmark input. Source data digests remain unchanged. The user said they had not yet read or still had questions about Final Deliverables, so the check-in uses the allowed questions statement rather than claiming they had read it. Nothing in this session claims Canvas submission or video completion.
 
+## 2026-12-01 — Same-query explanations and real browser verification
+
+**Request.** The user asked for continued improvements aimed at a strong final project. No grade was promised.
+
+**Changes kept.** Preserved the exact mean/ID ranking, data snapshots, and heap/sort experiment. Corrected the threshold explanation to apply the active genre and time budget. Added domain-level eligibility/exclusion counts and fixed-threshold comparison rows, including explicit empty leader values. The interface now shows unknown versus over-budget exclusions separately. Updated the Chinese guide to reflect the newer repository/video notice and the user's report that peer evaluation was canceled. Added a suggested four-minute demo outline; it is not a recorded video.
+
+**Checks.** Added eight focused regression cases and a same-query AppTest assertion. The complete suite passed: 75 tests in 13.93 seconds. A newly obtained Chrome headless shell successfully launched despite the earlier full-Chrome socket failure. The optional browser smoke script exercised actual controls, downloaded and checked CSV rows, handled empty states, and checked desktop/mobile overflow. The assistant inspected captured desktop and mobile screenshots. Reports preserve the actual 90-minute counts and browser version. This does not claim that the user independently ran checks, recorded a video, read Final Deliverables, or submitted the project.
+
 ## Future entry template
 
 - Date:
