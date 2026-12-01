@@ -4,7 +4,7 @@ Date: December 1, 2026. Checks were performed by the assistant in the build envi
 
 | Check | Observed result |
 |---|---|
-| `python -m pytest -q` | 67 passed in 14.73 seconds on the improved code/test revision |
+| `python -m pytest -q` | 75 passed in 13.93 seconds on the follow-up code/test revision |
 | Streamlit AppTest | Three tabs rendered; actual 90-minute budget interaction, title entry/details, genre filtering, empty ranked results, insufficient comparison selections, and unmatched searches passed |
 | Running Streamlit server | Health endpoint returned HTTP 200 `ok`; root page returned HTTP 200 HTML; test process shut down cleanly |
 | CLI tests | Search, rank, details, compare, summary, and invalid-ID handling passed |
@@ -27,10 +27,11 @@ Date: December 1, 2026. Checks were performed by the assistant in the build envi
 
 Mutation failure output is retained in `mutation_results.json`. The source was never modified by those checks; each mutation ran in an isolated temporary copy. Performance results and methodology are in `BENCHMARK.md`, `benchmark.csv`, and `benchmark.json`. Tested package versions are in `environment.json`.
 
-The local Streamlit server launched successfully with development mode disabled. Streamlit's actual Python interaction tree was tested with AppTest. The improved build obtained a Chrome binary, but browser launch was blocked by the execution environment's socket restriction. Therefore browser screenshot/visual review remains incomplete; no successful visual inspection is claimed. Core interface interaction checks and server health checks passed.
+The local Streamlit server launched successfully with development mode disabled. In addition to AppTest, the optional `scripts/browser_check.py` ran against Chrome headless shell 158.0.8127.88. It exercised the visible time-budget control, CSV download, empty time/search states, search/details, and comparison table/chart. At all genres, minimum 20, and 90 minutes, the interface reported 127 eligible, 1,168 over budget, and two unknown out of 1,297 candidates. The downloaded five-row CSV respected the active constraints. Desktop and mobile checks found no page-level horizontal overflow. The assistant inspected captured desktop ranking/search/comparison and mobile comparison screenshots; this is not a claim that the student reviewed the interface on their own device. Machine-readable observations are in `browser_check.json`.
 
+Eight additional regression cases cover same-budget threshold insights, threshold-dependent leaders, empty leaders, exclusion-count partitions, unknown runtime behavior, and invalid parameters. The AppTest time-budget case also checks the insight table against the domain result.
 Generated correctness tests use 100 deterministic examples each. Hypothesis's input-generation-speed health check and execution deadline are disabled because shared-host scheduling caused spurious timing failures; all result assertions and other health checks remain enabled. Runtime evidence comes from the separate measured benchmarks.
 
 The large experiment's raw IMDb input is not shipped. Its documentation URL, source digest, row count, observation date, process memory, outputs, and timing results are retained in scale_benchmark.json. The app itself uses offline MovieLens/Wikidata snapshots.
 
-The measured timings are machine-specific. No assignment grade, deployment, GitHub upload, formal-proposal approval, peer-audit completion, or course submission is claimed by this record.
+The measured timings are machine-specific. No assignment grade, deployment, formal-proposal approval, course submission, or completed video is claimed by this record. The public repository is published separately; the user reports that peer evaluation was canceled.
