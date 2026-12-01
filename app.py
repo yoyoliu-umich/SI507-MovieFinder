@@ -113,6 +113,17 @@ with ranking_tab:
     chosen_genre = None if genre == "All genres" else genre
     results = catalog.top_movies(chosen_genre, int(minimum), k,
                                   max_minutes=int(time_budget) if limit_runtime else None)
+    active_budget = int(time_budget) if limit_runtime else None
+    pool = catalog.filter_summary(chosen_genre, int(minimum), active_budget)
+    if limit_runtime:
+        available, too_long, unknown = st.columns(3)
+        available.metric("Movies that fit", f"{pool['eligible']:,}")
+        too_long.metric("Longer than your time", f"{pool['excluded_over_budget']:,}")
+        unknown.metric("Running time unknown", f"{pool['excluded_unknown_runtime']:,}")
+        st.caption(f"Of {pool['before_time_filter']:,} movies meeting your genre and rating minimum, "
+                   "unknown running times and editions over your budget are excluded.")
+    else:
+        st.caption(f"{pool['eligible']:,} movies meet your genre and rating minimum.")
     if limit_runtime:
         st.caption("Only known running times are included. The longest listed edition must fit your time. Runtime coverage is limited to films with at least 20 MovieLens ratings in the captured snapshot.")
     st.caption("Average rating: highest first · Ties: smaller movie ID first · Minimum includes the boundary")
@@ -122,13 +133,24 @@ with ranking_tab:
                            file_name="movie_shortlist.csv", mime="text/csv")
     else:
         st.info("No movies meet this threshold. Lower the minimum or choose another genre.")
-    with st.expander("Why does the minimum matter?"):
-        st.write("A movie with one five-star rating can outrank a movie with hundreds of four-star ratings. The minimum lets you choose how much rating support to require. It is a filter, not a confidence interval or a personalized prediction.")
-        for threshold in (1, 20, 100):
-            first = catalog.top_movies(chosen_genre, threshold, 1)
-            if first:
-                m = first[0]
-                st.write(f"Minimum {threshold}: {m.title} — {float(m.average_rating):.3f} ★ from {m.rating_count} ratings")
+    st.subheader("How the rating minimum changes your choices")
+    st.caption("Same selected genre and time limit as the shortlist above. "
+               "Only the minimum number of ratings changes in this comparison.")
+    impact = catalog.threshold_comparison(chosen_genre, active_budget)
+    impact_table = pd.DataFrame([{
+        "Minimum ratings": row["minimum_ratings"],
+        "Eligible movies": row["eligible_movies"],
+        "First-ranked movie": row["leader_title"] or "No eligible movies",
+        "Average ★": row["leader_average"],
+        "Ratings supporting first place": row["leader_rating_count"],
+    } for row in impact])
+    st.dataframe(impact_table, hide_index=True, width="stretch",
+                 column_config={"Average ★": st.column_config.NumberColumn(format="%.3f")})
+    st.write("A higher minimum can change both the available choices and the winner. "
+             "A five-star score from one person need not remain first once more ratings are required.")
+    st.caption("This is an eligibility rule, not a confidence interval or a personalized prediction. "
+               "When the time limit is on, unknown running times are excluded at every minimum; "
+               "the runtime snapshot covers films with at least 20 ratings.")
 
 with compare_tab:
     st.subheader("Put a few choices side by side")
@@ -140,7 +162,7 @@ with compare_tab:
     if len(ids) >= 2:
         selected_movies = catalog.compare(ids)
         show_table(selected_movies)
-        st.caption("Average ratings use the left axis; rating counts are listed separately above.")
+        st.caption("Average ratings are charted below; rating counts are listed separately in the table.")
         chart = pd.DataFrame({"Movie": [m.title for m in selected_movies],
                               "Average ★": [float(m.average_rating) if m.rating_count else None for m in selected_movies]}).set_index("Movie")
         st.bar_chart(chart, color="#A78BFA", horizontal=True)
