@@ -1,0 +1,10 @@
+{
+  "source": "Wikidata Query Service",
+  "license": "CC0",
+  "documentation": "https://www.wikidata.org/wiki/Property:P2047",
+  "join": "MovieLens movieId -> links.csv imdbId -> Wikidata P345 -> P2047 quantity",
+  "files": {
+    "links.csv": "97ad18e4e56a09363c65676b6cb3482ce3e2cea2372a24620c1599c843325f31",
+    "wikidata_runtime.json": "513fa3531243fa1cb5845663b8d727dee783cc622ead1e063a6322a699f8fe66"
+  }
+}
