@@ -114,6 +114,45 @@ class MovieCatalog:
             raise ValueError("Choose distinct movie IDs")
         return movies
 
+    def filter_summary(self, genre=None, min_ratings=20, max_minutes=None):
+        """Partition rating-qualified candidates by the active time rule.
+
+        Eligible + unknown-duration exclusions + over-budget exclusions
+        equals the count before time filtering. Without a time constraint,
+        no movie is excluded for its duration, including unknown durations.
+        """
+        self.eligible(genre, min_ratings, max_minutes)  # Validate the full query.
+        counts = {"before_time_filter": 0, "eligible": 0,
+                  "excluded_unknown_runtime": 0, "excluded_over_budget": 0}
+        for movie in self.eligible(genre, min_ratings):
+            counts["before_time_filter"] += 1
+            info = self._runtimes.get(movie.movie_id)
+            if max_minutes is not None and info is None:
+                counts["excluded_unknown_runtime"] += 1
+            elif max_minutes is not None and info.max_minutes > max_minutes:
+                counts["excluded_over_budget"] += 1
+            else:
+                counts["eligible"] += 1
+        return counts
+
+    def threshold_comparison(self, genre=None, max_minutes=None):
+        """Compare count thresholds 1/20/100 with identical genre/time rules.
+
+        Every leader is drawn from the corresponding eligible pool. Empty
+        pools have no leader; a missing average is None, never zero stars.
+        """
+        rows = []
+        for minimum in (1, 20, 100):
+            count = sum(1 for _ in self.eligible(genre, minimum, max_minutes))
+            top = self.top_movies(genre, minimum, 1, max_minutes=max_minutes)
+            leader = top[0] if top else None
+            rows.append({"minimum_ratings": minimum, "eligible_movies": count,
+                         "leader_id": leader.movie_id if leader else None,
+                         "leader_title": leader.title if leader else None,
+                         "leader_average": float(leader.average_rating) if leader else None,
+                         "leader_rating_count": leader.rating_count if leader else None})
+        return rows
+
     def summary(self):
         rated = [m for m in self._movies.values() if m.rating_count]
         return {"movies": len(self), "rated_movies": len(rated),
