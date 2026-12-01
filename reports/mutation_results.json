@@ -1,0 +1,37 @@
+[
+  {
+    "mutation": "wrong_tie_direction",
+    "test": "test_rank_is_mean_not_sum_and_ties_use_smaller_id",
+    "caught_by_assertion": true,
+    "exit_code": 1,
+    "output": "FF                                                                       [100%]\n=================================== FAILURES ===================================\n___________ test_rank_is_mean_not_sum_and_ties_use_smaller_id[heap] ____________\n\ncatalog = <movie_finder.catalog.MovieCatalog object at 0x7f01119ddd60>\nmethod = 'heap'\n\n    @pytest.mark.parametrize(\"method\", [\"heap\", \"sort\"])\n    def test_rank_is_mean_not_sum_and_ties_use_smaller_id(catalog, method):\n>       assert ids(catalog.top_movies(min_ratings=1, k=10, method=method)) == [4, 1, 2, 3]\nE       assert [4, 2, 1, 3] == [4, 1, 2, 3]\nE         \nE         At index 1 diff: 2 != 1\nE         Use -v to get more diff\n\ntests/test_catalog.py:14: AssertionError\n___________ test_rank_is_mean_not_sum_and_ties_use_smaller_id[sort] ____________\n\ncatalog = <movie_finder.catalog.MovieCatalog object at 0x7f01119dfad0>\nmethod = 'sort'\n\n    @pytest.mark.parametrize(\"method\", [\"heap\", \"sort\"])\n    def test_rank_is_mean_not_sum_and_ties_use_smaller_id(catalog, method):\n>       assert ids(catalog.top_movies(min_ratings=1, k=10, method=method)) == [4, 1, 2, 3]\nE       assert [4, 2, 1, 3] == [4, 1, 2, 3]\nE         \nE         At index 1 diff: 2 != 1\nE         Use -v to get more diff\n\ntests/test_catalog.py:14: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_catalog.py::test_rank_is_mean_not_sum_and_ties_use_smaller_id[heap]\nFAILED tests/test_catalog.py::test_rank_is_mean_not_sum_and_ties_use_smaller_id[sort]\n2 failed in 0.21s\n"
+  },
+  {
+    "mutation": "exclusive_threshold",
+    "test": "test_minimum_is_inclusive_and_applied_before_top_k",
+    "caught_by_assertion": true,
+    "exit_code": 1,
+    "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______________ test_minimum_is_inclusive_and_applied_before_top_k ______________\n\ncatalog = <movie_finder.catalog.MovieCatalog object at 0x7f5b3879ca70>\n\n    def test_minimum_is_inclusive_and_applied_before_top_k(catalog):\n>       assert ids(catalog.top_movies(min_ratings=20, k=2)) == [1, 2]\nE       assert [] == [1, 2]\nE         \nE         Right contains 2 more items, first extra item: 1\nE         Use -v to get more diff\n\ntests/test_catalog.py:18: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_catalog.py::test_minimum_is_inclusive_and_applied_before_top_k\n1 failed in 0.18s\n"
+  },
+  {
+    "mutation": "backward_heap_replacement",
+    "test": "test_heap_replaces_early_low_scores",
+    "caught_by_assertion": true,
+    "exit_code": 1,
+    "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________________ test_heap_replaces_early_low_scores ______________________\n\n    def test_heap_replaces_early_low_scores():\n        data = MovieCatalog([Movie(i, str(i), (), 1, i) for i in range(1, 11)])\n>       assert ids(data.top_movies(min_ratings=1, k=3)) == [10, 9, 8]\nE       assert [3, 2, 1] == [10, 9, 8]\nE         \nE         At index 0 diff: 3 != 10\nE         Use -v to get more diff\n\ntests/test_catalog.py:25: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_catalog.py::test_heap_replaces_early_low_scores - assert [3...\n1 failed in 0.18s\n"
+  },
+  {
+    "mutation": "shortest_edition_used",
+    "test": "tests/test_runtimes.py::test_longest_variant_and_unknown_excluded_before_top_k",
+    "caught_by_assertion": true,
+    "exit_code": 1,
+    "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________ test_longest_variant_and_unknown_excluded_before_top_k ____________\n\ntmp_path = PosixPath('/tmp/pytest-of-agent/pytest-1/test_longest_variant_and_unkno0')\n\n    def test_longest_variant_and_unknown_excluded_before_top_k(tmp_path):\n        index = write_snapshot(tmp_path, [binding(amount=\"90\"), binding(amount=\"120\"),\n                                          binding(\"tt0000002\", \"Q2\", \"100\")])\n        catalog = MovieCatalog([Movie(1, \"Many editions\", (), 20, 190),\n                                Movie(2, \"Fits\", (), 20, 180),\n                                Movie(3, \"Unknown highest\", (), 20, 200)], index)\n        assert [m.movie_id for m in catalog.top_movies(k=1)] == [3]\n>       assert [m.movie_id for m in catalog.top_movies(k=1, max_minutes=100)] == [2]\nE       assert [1] == [2]\nE         \nE         At index 0 diff: 1 != 2\nE         Use -v to get more diff\n\ntests/test_runtimes.py:48: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_runtimes.py::test_longest_variant_and_unknown_excluded_before_top_k\n1 failed in 0.17s\n"
+  },
+  {
+    "mutation": "exclusive_runtime_boundary",
+    "test": "tests/test_runtimes.py::test_longest_variant_and_unknown_excluded_before_top_k",
+    "caught_by_assertion": true,
+    "exit_code": 1,
+    "output": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________ test_longest_variant_and_unknown_excluded_before_top_k ____________\n\ntmp_path = PosixPath('/tmp/pytest-of-agent/pytest-2/test_longest_variant_and_unkno0')\n\n    def test_longest_variant_and_unknown_excluded_before_top_k(tmp_path):\n        index = write_snapshot(tmp_path, [binding(amount=\"90\"), binding(amount=\"120\"),\n                                          binding(\"tt0000002\", \"Q2\", \"100\")])\n        catalog = MovieCatalog([Movie(1, \"Many editions\", (), 20, 190),\n                                Movie(2, \"Fits\", (), 20, 180),\n                                Movie(3, \"Unknown highest\", (), 20, 200)], index)\n        assert [m.movie_id for m in catalog.top_movies(k=1)] == [3]\n>       assert [m.movie_id for m in catalog.top_movies(k=1, max_minutes=100)] == [2]\nE       assert [] == [2]\nE         \nE         Right contains one more item: 2\nE         Use -v to get more diff\n\ntests/test_runtimes.py:48: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_runtimes.py::test_longest_variant_and_unknown_excluded_before_top_k\n1 failed in 0.34s\n"
+  }
+]
