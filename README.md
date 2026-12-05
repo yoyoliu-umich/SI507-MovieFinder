@@ -4,6 +4,8 @@ SI 507 capstone · Weichen Liu · Section 005
 
 Find movies by title, rank a genre by average community rating, fit a film into your available time, and compare a shortlist. Scores are shown with rating counts and sourced running times. The app integrates MovieLens and an independent Wikidata snapshot and works offline after installation.
 
+Before submitting, use [SUBMISSION_CHECKLIST.md](SUBMISSION_CHECKLIST.md) to distinguish verified technical evidence from pending student review, video, and Canvas delivery.
+
 ## Run the app
 
 Use Python 3.11 or newer (tested on Python 3.12). Open a terminal in this folder:
@@ -17,6 +19,8 @@ python -m streamlit run app.py
 ```
 
 On Windows, activate with `.venv\Scripts\activate` instead. Streamlit prints a local URL; open it in a browser. The GitHub version uses a one-time verified MovieLens download; it also restores the exact archived Wikidata response from `data/wikidata_runtime.zlib.b64`. No API key or account is needed. After setup, the app runs offline. If you use the earlier full project ZIP, its data files are already present.
+
+Rerunning setup reuses local MovieLens files when their checksums match, without contacting the source. If you already have the original ZIP, use `python scripts/fetch_data.py --archive /path/to/ml-latest-small.zip`. Both routes verify the same archive/member checksums. All supplied source bytes, including the duration archive, validate before data files are written. A validation error preserves existing files; a filesystem write failure is not transactional.
 
 The three tabs support:
 
@@ -51,6 +55,16 @@ python -m pytest -q
 python scripts/check_mutations.py
 python scripts/benchmark.py
 ```
+
+For the video's falsification demonstration, read the line in SPEC.md, show the small hand-calculated example, then run:
+
+```sh
+python -m pytest -v tests/test_falsification.py
+```
+
+The expected top three are `[90, 7, 30]` for Drama, at least 20 ratings, and at most 100 minutes. The example combines unknown durations, multiple editions, exact boundaries, close means, and ID ties. It runs both methods in both input orders. The mutation runner checks this same demonstration test alongside each targeted regression.
+
+`.github/workflows/verify.yml` installs dependencies, restores data, runs pytest, and runs mutation checks on Python 3.11 and 3.12 from a clean GitHub checkout. Its presence is not evidence that a hosted workflow has already passed; inspect Actions after publishing changes.
 
 Optional large-scale experiment on Unix:
 
