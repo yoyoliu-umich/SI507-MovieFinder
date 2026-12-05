@@ -26,7 +26,8 @@ Updated December 4, 2026. Checked against the supplied Final Deliverables notice
 - [x] Same-query threshold insight and unknown/over-budget counts are visible in the interface.
 - [x] Existing dated scale/benchmark reports remain included, with limits explained. No new large-scale timing run is claimed.
 - [x] CI configuration prepared for clean GitHub checkouts on Python 3.11 and 3.12.
-- [ ] Confirm the hosted GitHub Actions run on the published revision is green. Local verification used Python 3.12.16; a 3.11 run is not claimed yet.
+- [x] Hosted GitHub Actions passed on Python **3.11 and 3.12** for code revision `43cfcf2`: dependency installation, verified data recovery, pytest and all five mutation checks. [Verified run](https://github.com/yoyoliu-umich/SI507-MovieFinder/actions/runs/47457035898). Follow-up checklist/log edits only update documentation.
+- [x] Reviewed code, tests, specifications, guide, reports and this checklist are synchronized to GitHub `main`.
 
 ## Student review and video — still to complete
 
