@@ -43,3 +43,7 @@ The assistant cloned the public repository into a new directory and installed re
 Added four combined falsification cases (two methods × two input orders) and five setup cases. Setup checks include a local original ZIP, offline reuse, and unchanged existing data under archive/member/runtime checksum failures. The revised mutation runner caught all five existing mutants. The combined witness independently failed on all five mutant implementations: four cases each for reversed ties, exclusive count, shortest edition, and exclusive runtime, and two for backwards heap replacement.
 
 The demo command `python -m pytest -v tests/test_falsification.py` passed all four cases. `git diff --check` passed. GitHub Actions configuration covers Python 3.11 and 3.12, but hosted execution and a local 3.11 run are not claimed. The earlier benchmarks and Chromium observations above remain December 1 evidence. No video has been recorded by this verification.
+
+### Published revision verification
+
+All 14 changed files in GitHub main revision `43cfcf2` were fetched and matched the reviewed local bytes. [GitHub Actions run 47457035898](https://github.com/yoyoliu-umich/SI507-MovieFinder/actions/runs/47457035898) completed successfully on **Python 3.11 and 3.12**, including dependency installation, verified source restoration, pytest and all five mutation checks. Subsequent checklist/log/evidence-map edits only document the verified result; they do not change tested code. No student video or Canvas submission is claimed.
