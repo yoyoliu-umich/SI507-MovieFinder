@@ -35,3 +35,11 @@ Generated correctness tests use 100 deterministic examples each. Hypothesis's in
 The large experiment's raw IMDb input is not shipped. Its documentation URL, source digest, row count, observation date, process memory, outputs, and timing results are retained in scale_benchmark.json. The app itself uses offline MovieLens/Wikidata snapshots.
 
 The measured timings are machine-specific. No assignment grade, deployment, formal-proposal approval, course submission, or completed video is claimed by this record. The public repository is published separately; the user reports that peer evaluation was canceled.
+
+## December 4, 2026 follow-up verification
+
+The assistant cloned the public repository into a new directory and installed requirements in a fresh Python 3.12.16 virtual environment. Original baseline: **75 passed in 10.52 seconds**. Revised suite: **84 passed in 11.45 seconds**. A separate source-only copy then fetched verified data and passed **84 tests in 11.22 seconds**, including Streamlit AppTest interactions. That clean copy also launched Streamlit: health HTTP 200 with `ok`, root HTTP 200 with HTML; the process was stopped after checking.
+
+Added four combined falsification cases (two methods × two input orders) and five setup cases. Setup checks include a local original ZIP, offline reuse, and unchanged existing data under archive/member/runtime checksum failures. The revised mutation runner caught all five existing mutants. The combined witness independently failed on all five mutant implementations: four cases each for reversed ties, exclusive count, shortest edition, and exclusive runtime, and two for backwards heap replacement.
+
+The demo command `python -m pytest -v tests/test_falsification.py` passed all four cases. `git diff --check` passed. GitHub Actions configuration covers Python 3.11 and 3.12, but hosted execution and a local 3.11 run are not claimed. The earlier benchmarks and Chromium observations above remain December 1 evidence. No video has been recorded by this verification.
