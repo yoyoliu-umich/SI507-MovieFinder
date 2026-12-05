@@ -1,4 +1,4 @@
-"""Check three plausible mistakes in isolated copies; never edit the real source."""
+"""Check five plausible mistakes in isolated copies; never edit the real source."""
 import json
 import os
 import shutil
@@ -35,7 +35,8 @@ def main():
             assert source.count(old) == 1
             target.write_text(source.replace(old, new))
             target_test = test if "::" in test else f"tests/test_catalog.py::{test}"
-            execution = subprocess.run([sys.executable, "-m", "pytest", "-q", target_test],
+            execution = subprocess.run([sys.executable, "-m", "pytest", "-q", target_test,
+                                        "tests/test_falsification.py"],
                                        cwd=folder, env=os.environ.copy(), capture_output=True, text=True)
             caught = execution.returncode == 1 and "AssertionError" in execution.stdout
             results.append({"mutation": name, "test": test, "caught_by_assertion": caught,
