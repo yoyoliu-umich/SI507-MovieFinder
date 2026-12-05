@@ -133,7 +133,9 @@ The engine expects unique `(score, -id, id)` entries. Its callers validate domai
 
 ## Falsification line
 
-**If either ranking method returns an ordered movie-ID list different from independently filtering the same validated records by inclusive count, exact genre, and (when enabled) known longest runtime <= the available minutes, then sorting by exact mean descending and movie ID ascending and taking the first k, the ranking contract is broken.**
+**If either ranking method returns movie IDs in a different order from an independent exact-mean sort of all records eligible under the same genre, inclusive rating minimum, and longest-runtime budget, truncated to k with smaller IDs breaking ties, the ranking contract is broken.**
+
+With a budget enabled, eligible means a known longest runtime <= that budget; unknown durations never qualify. Without a budget, runtime does not restrict eligibility. Run `python -m pytest -v tests/test_falsification.py` for a hand-checkable witness: Drama, count >=20, longest duration <=100, k=3 must produce `[90, 7, 30]`. Both ranking methods and both input orders are checked. The existing property tests independently generate and sort wider sets of records. This finite suite supplies counterexample checks, not a proof over every possible input.
 
 Examples: excluding a movie exactly at the threshold, promoting a lower mean because its ID is smaller, retaining the first k seen instead of the best k, or using rounded means to decide a tie. These failures are directly testable.
 
@@ -145,7 +147,7 @@ Examples: excluding a movie exactly at the threshold, promoting a lower mean bec
 
 `scripts/check_mutations.py` verifies assertion failures under five plausible mistakes: reversed ID tie-break, exclusive rating threshold, backwards heap replacement, using the shortest edition, and excluding a runtime exactly at the time budget. The shipped source remains correct; mutations run in isolated copies.
 
-`tests/test_insights.py` independently checks filter partitions, unknown-vs-too-long outcomes, winner changes, shared time budgets, empty leader fields, and query validation. The Streamlit test also verifies that the displayed threshold explanation matches a 90-minute shortlist's constraints. The current suite contains 75 passing cases.
+`tests/test_insights.py` independently checks filter partitions, unknown-vs-too-long outcomes, winner changes, shared time budgets, empty leader fields, and query validation. The Streamlit test also verifies that the displayed threshold explanation matches a 90-minute shortlist's constraints. The current suite contains 84 passing cases.
 
 No timing thresholds are enforced in pytest because shared-host noise would make them fragile. Timings are evidence in a separate reproducible experiment.
 
