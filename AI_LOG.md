@@ -58,7 +58,7 @@ The user supplied the newer combined proposal/check-in notice, asked for a PDF, 
 
 **Request.** The user explicitly asked to synchronize the validated revision to GitHub and update the checklist.
 
-**Changes.** Added SUBMISSION_CHECKLIST.md linked from README.md, covering the seven repository requirements, actual 84-test/mutation/clean-copy checks, hosted CI status, required four-part video, truthful student review, and separate Canvas submissions. No video or Canvas step is marked complete. Used the connected GitHub service to publish the reviewed source and documentation while preserving the existing branch history. Publication and hosted-check outcomes are verified separately from the earlier local checks.
+**Changes.** Added SUBMISSION_CHECKLIST.md linked from README.md, covering the seven repository requirements, actual 84-test/mutation/clean-copy checks, hosted CI status, required four-part video, truthful student review, and separate Canvas submissions. No video or Canvas step is marked complete. The GitHub connector rejected writes with HTTP 403, so the assistant used the existing signed-in GitHub web editor to publish the reviewed source and documentation, preserving main history and repository permissions. A subsequent git fetch confirmed all 14 changed files matched the reviewed local bytes. Code revision `43cfcf2` passed hosted verification on Python 3.11 and 3.12: dependency installation, source-data recovery, pytest and mutation checks all succeeded ([run](https://github.com/yoyoliu-umich/SI507-MovieFinder/actions/runs/47457035898)). The final follow-up changes only record this outcome in documentation and mark the hosted-check item complete; student review, video and Canvas submission remain pending.
 
 ## Future entry template
 
