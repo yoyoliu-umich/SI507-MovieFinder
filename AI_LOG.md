@@ -42,6 +42,24 @@ The user supplied the newer combined proposal/check-in notice, asked for a PDF, 
 
 **Checks.** Added eight focused regression cases and a same-query AppTest assertion. The complete suite passed: 75 tests in 13.93 seconds. A newly obtained Chrome headless shell successfully launched despite the earlier full-Chrome socket failure. The optional browser smoke script exercised actual controls, downloaded and checked CSV rows, handled empty states, and checked desktop/mobile overflow. The assistant inspected captured desktop and mobile screenshots. Reports preserve the actual 90-minute counts and browser version. This does not claim that the user independently ran checks, recorded a video, read Final Deliverables, or submitted the project.
 
+## 2026-12-04 — Final-deliverables review and reproducibility improvements
+
+**Request.** The user asked for continued capstone improvements toward 95+, a review of the actual project, and an estimated score. The assistant cloned the public repository and read its implementation alongside the full rubric and the newly supplied Final Deliverables PDF. Numerical estimates are informal judgments, not instructor grades or guaranteed outcomes.
+
+**Kept.** The three application modes, domain classes, exact mean/ID ordering, historical datasets, runtime scope and longest-edition rule, and existing performance evidence remain. No new dataset or recommendation algorithm was introduced. Earlier benchmark and browser reports remain dated historical observations; they were not regenerated in this session.
+
+**Changed and why.** Added a hand-calculated combined falsification test covering genre/count/time eligibility, unknown runtimes, multiple editions, close means, exact boundaries, and tie order. Both algorithms and two input orders are checked. The mutation runner now exercises that test alongside each targeted regression. Setup now reuses verified local files without a network call and accepts the original local ZIP under identical checksum checks; all source bytes validate before any write. Added setup regression tests for offline reuse and preservation on archive/member/runtime validation failures. Added a clean-checkout CI configuration for Python 3.11 and 3.12. Rewrote the recording guide to match the four required sections, explicitly read the falsification line, show the corresponding test and run it, then name a limitation. Shortened the falsification sentence without changing its ordering/filtering contract.
+
+**Checks actually performed.** Installed exact requirements into a fresh Python 3.12.16 virtual environment after cloning. The original 75 tests passed. The revised suite passed all 84 cases. All five injected errors were caught; the new combined witness itself failed on every mutant (one or more input orders). A separate source-only directory restored the verified real data, passed all 84 tests, and started Streamlit with HTTP 200 at health and root endpoints. AppTest exercised the interface during pytest. No new real-browser screenshot inspection, Python 3.11 run, hosted GitHub Actions run, large benchmark rerun, student review, recording, or Canvas submission is claimed.
+
+**Delivery status.** Changes are prepared locally with a downloadable source package. GitHub CLI has no authenticated account in this environment, so no remote commit or hosted CI result is claimed. The student still needs to review the implementation and record their own explanation.
+
+## 2026-12-04 — Authorized GitHub synchronization and checklist
+
+**Request.** The user explicitly asked to synchronize the validated revision to GitHub and update the checklist.
+
+**Changes.** Added SUBMISSION_CHECKLIST.md linked from README.md, covering the seven repository requirements, actual 84-test/mutation/clean-copy checks, hosted CI status, required four-part video, truthful student review, and separate Canvas submissions. No video or Canvas step is marked complete. Used the connected GitHub service to publish the reviewed source and documentation while preserving the existing branch history. Publication and hosted-check outcomes are verified separately from the earlier local checks.
+
 ## Future entry template
 
 - Date:
