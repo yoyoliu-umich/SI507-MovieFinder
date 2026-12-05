@@ -114,3 +114,12 @@ python scripts/scale_benchmark.py --download
 最新 combined proposal/check-in 通知已替代原来的单独 proposal 和 checkpoint：12 月 8 日 11:59 PM 前提交一份 PDF；最终提交为仓库加 3–5 分钟视频，12 月 13 日截止，并接受到 12 月 20 日 11:59 PM 免迟交罚分。最终文件清单仍需阅读老师单独的 Final Deliverables 文档，不要把旧版答辩说明当成最新要求。
 
 AI_LOG.md 已如实记录本轮辅助。你阅读、修改或再次使用 AI 后，要继续补充日志。不要声称你做过还没有实际做的独立检查。
+
+
+## 12 月 4 日：按最新 Final Deliverables 准备
+
+现已核对老师新发的 final PDF。视频必须按顺序展示：三个功能 → DS&A 选择及一个有差别的规模/输入 → 读出 SPEC 的 falsification line，展示对应测试并现场运行 → 一个局限。新版 DEMO_GUIDE.md 按这个顺序安排约四分钟演示。
+
+现场运行：`python -m pytest -v tests/test_falsification.py`。例子要求 Drama、至少 20 个评分、最长版本不超过 100 分钟、top 3；手算结果为 `[90, 7, 30]`。90 刚好在人数和时长边界；7 的实际均分略高于 30，虽然显示都为 4.500；30 与 40 真正同分时较小 ID 优先。90/120 分钟的多版本电影不符合 100 分钟限制，时长未知也不能入选。
+
+新版共 84 个测试通过，五种错误实现都被拦住。安装后重新运行数据恢复时，可复用通过校验的本地文件；有原始 ZIP 时可加 `--archive` 离线恢复。GitHub Actions 配置已准备，但没有声称线上检查已运行。视频仍需你亲自录制和解释，代码中的限制也要看懂。
